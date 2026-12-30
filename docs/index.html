@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberShield professional cybersecurity learning academy">
+    <title>CyberShield | Security Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CyberShield</h2>
+                <small>SECURITY ACADEMY</small>
+            </div>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#tutorials" class="nav-link">
+                <span>▤</span> Learning Center
+            </a>
+
+            <a href="#awareness" class="nav-link">
+                <span>◈</span> Security Awareness
+            </a>
+
+            <a href="#password" class="nav-link">
+                <span>♙</span> Password Lab
+            </a>
+
+            <a href="#phishing" class="nav-link">
+                <span>✉</span> Phishing Lab
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <h4>Need assistance?</h4>
+                <p>Explore our cybersecurity learning resources.</p>
+                <a href="#tutorials">Explore tutorials →</a>
+            </div>
+
+            <p class="sidebar-footer">CYBERSHIELD © 2026</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="top-left">
+                <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false" id="menuButton">☰</button>
+                <div>
+                    <h3>Security Dashboard</h3>
+                    <p>Welcome to your cybersecurity academy.</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <span class="status"><i></i> PLATFORM ONLINE</span>
+                <button class="theme-btn" onclick="toggleTheme()" id="themeButton" type="button">
+                    ☀ Light
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="content-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">CYBERSECURITY EDUCATION PLATFORM</span>
+                    <h1>Learn. Practice. <span>Protect.</span></h1>
+                    <p>
+                        Develop your cybersecurity knowledge and build
+                        the skills to protect the digital world.
+                    </p>
+                    <a href="#tutorials" class="primary-btn">
+                        Explore Learning Center →
+                    </a>
+                </div>
+
+                <div class="hero-shield">🛡️</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>Your cybersecurity learning environment</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Learning Modules</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2>04</h2>
+                    <p>Available learning sections</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Security Tools</span>
+                        <span class="stat-icon green">◈</span>
+                    </div>
+                    <h2>02</h2>
+                    <p>Interactive training tools</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Learning Access</span>
+                        <span class="stat-icon purple">⌘</span>
+                    </div>
+                    <h2>24/7</h2>
+                    <p>Explore at your own pace</p>
+                </div>
+
+            </div>
+            <div class="account-card" id="accountCard">
+                <div><span class="eyebrow">STUDENT ACCOUNT</span><h3 id="accountTitle">Save your learning progress</h3>
+                <p id="accountMessage">Create an account or sign in to sync completed courses with the CyberShield server.</p></div>
+                <div class="account-actions" id="accountActions">
+                    <button type="button" class="primary-btn" onclick="openAuth('register')">Create account</button>
+                    <button type="button" class="secondary-btn" onclick="openAuth('login')">Sign in</button>
+                </div>
+                <div class="account-actions" id="signedInActions" hidden><span id="accountIdentity"></span><button type="button" class="secondary-btn" onclick="logout()">Sign out</button></div>
+                <form id="authForm" class="auth-form" hidden onsubmit="submitAuth(event)">
+                    <h3 id="authHeading">Create student account</h3>
+                    <label for="authName">Display name</label><input id="authName" name="displayName" autocomplete="name" minlength="2" maxlength="100">
+                    <label for="authEmail">Email</label><input id="authEmail" name="email" type="email" required autocomplete="email">
+                    <label for="authPassword">Password (at least 10 characters)</label><input id="authPassword" name="password" type="password" minlength="10" maxlength="72" required autocomplete="new-password">
+                    <div class="account-actions"><button class="primary-btn" id="authSubmit" type="submit">Create account</button><button class="secondary-btn" type="button" onclick="closeAuth()">Cancel</button></div>
+                    <p id="authMessage" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="progress-card" aria-live="polite">
+                <div class="progress-heading"><strong>Your learning progress</strong><span id="progressLabel">0 of 4 courses completed</span></div>
+                <div class="progress-track"><div id="progressFill"></div></div>
+            </div>
+
+        </section>
+
+        <!-- TUTORIALS -->
+        <section id="tutorials" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LEARNING CENTER</span>
+                    <h2>Cybersecurity Courses</h2>
+                    <p>Build your knowledge step by step.</p>
+                </div>
+            </div>
+
+            <div class="course-grid">
+
+                <article class="course-card">
+                    <div class="course-icon blue">🔐</div>
+                    <span class="course-level">BEGINNER</span>
+                    <h3>Cybersecurity Fundamentals</h3>
+                    <p>Understand cybersecurity principles, threats and digital protection.</p>
+                    <button onclick="showLesson('basics')">Explore Course →</button>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon green">🌐</div>
+                    <span class="course-level">INTERMEDIATE</span>
+                    <h3>Network Security</h3>
+                    <p>Learn network protection, firewalls and secure communications.</p>
+                    <button onclick="showLesson('network')">Explore Course →</button>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon purple">💻</div>
+                    <span class="course-level">INTERMEDIATE</span>
+                    <h3>Ethical Hacking</h3>
+                    <p>Discover authorized security testing and responsible disclosure.</p>
+                    <button onclick="showLesson('hacking')">Explore Course →</button>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon orange">🦠</div>
+                    <span class="course-level">BEGINNER</span>
+                    <h3>Malware Awareness</h3>
+                    <p>Understand malware types and learn prevention techniques.</p>
+                    <button onclick="showLesson('malware')">Explore Course →</button>
+                </article>
+
+            </div>
+
+            <div class="lesson-panel" id="lessonBox" hidden>
+                <h3 id="lessonTitle"></h3>
+                <p id="lessonText"></p>
+                <div class="lesson-actions">
+                    <button id="completeLessonButton" onclick="completeCurrentLesson()">Mark as completed ✓</button>
+                    <button onclick="closeLesson()">Close Lesson</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AWARENESS -->
+        <section id="awareness" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STAY PROTECTED</span>
+                    <h2>Security Awareness</h2>
+                    <p>Essential practices for a safer digital life.</p>
+                </div>
+            </div>
+
+            <div class="awareness-grid">
+
+                <div class="awareness-card">
+                    <span>🔑</span>
+                    <h3>Password Security</h3>
+                    <p>Create unique passwords and use a trusted password manager.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <span>🛡️</span>
+                    <h3>Two-Factor Authentication</h3>
+                    <p>Enable an additional verification method for important accounts.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <span>📧</span>
+                    <h3>Email Protection</h3>
+                    <p>Identify suspicious messages and verify senders.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <span>🔄</span>
+                    <h3>Software Updates</h3>
+                    <p>Keep applications and operating systems updated.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PASSWORD -->
+        <section id="password" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SECURITY TOOL</span>
+                    <h2>Password Security Lab</h2>
+                    <p>Evaluate a test password locally in your browser.</p>
+                </div>
+            </div>
+
+            <div class="tool-card">
+
+                <label for="passwordInput">ENTER TEST PASSWORD</label>
+
+                <div class="input-row">
+                    <input type="password" id="passwordInput"
+                        placeholder="Enter a test password"
+                        autocomplete="off">
+
+                    <button type="button" id="togglePasswordButton" onclick="togglePassword()">SHOW</button>
+                    <button type="button" onclick="generatePassword()">Generate</button>
+                    <button type="button" onclick="clearPassword()">Clear</button>
+                </div>
+
+                <div class="strength-track">
+                    <div id="strengthFill"></div>
+                </div>
+
+                <h3 id="strengthText">Waiting for input...</h3>
+
+                <div class="tips">
+                    <p>✓ Use at least 12 characters.</p>
+                    <p>✓ Include uppercase and lowercase letters.</p>
+                    <p>✓ Include numbers and symbols.</p>
+                    <p>✓ Avoid common passwords and personal information.</p>
+                </div>
+
+                <div class="privacy-message">
+                    🔒 Password checking happens locally. Your password
+                    is not transmitted to a server. Use a test password.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PHISHING -->
+        <section id="phishing" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INTERACTIVE TRAINING</span>
+                    <h2>Phishing Awareness Lab</h2>
+                    <p>Practice identifying suspicious email messages.</p>
+                </div>
+            </div>
+
+            <div class="tool-card">
+
+                <div class="email-preview">
+                    <span class="email-tag">TRAINING SCENARIO</span>
+                    <h3 id="emailSubject">Urgent: Verify Your Account</h3>
+                    <p id="emailSender">Sender: unknown@example-training.test</p>
+                    <p id="emailMessage">An unfamiliar message requests that you verify your account immediately.</p>
+                </div>
+
+                <h3>Identify this email</h3>
+
+                <div class="answer-buttons">
+                    <button onclick="answerQuiz(true)">⚠ Suspicious</button>
+                    <button onclick="answerQuiz(false)">✓ Looks Safe</button>
+                </div>
+
+                <p id="quizResult"></p>
+
+                <button class="primary-btn" onclick="nextEmail()">
+                    Next Scenario →
+                </button>
+
+                <p class="score" id="quizScore">Score: 0 / 0</p>
+                <button type="button" class="secondary-btn" onclick="resetQuiz()">Restart quiz</button>
+
+            </div>
+        </section>
+
+        <footer>
+            <div class="brand footer-brand">
+                <div class="brand-icon">C</div>
+                <h2>CyberShield</h2>
+            </div>
+            <p>Learn. Practice. Protect.</p>
+            <p>© 2026 CyberShield. Educational platform.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
